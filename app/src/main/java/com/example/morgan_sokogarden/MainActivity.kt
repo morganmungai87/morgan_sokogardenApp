@@ -58,27 +58,27 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        val prefs = getSharedPreferences("user_session", MODE_PRIVATE)
-        val username = prefs.getString("username", "")
-
-        val usernametxt : TextView = findViewById(R.id.username_txt)
-        val Logoutbtn : Button = findViewById(R.id.login_btn)
-        Logoutbtn.setOnClickListener {
-            getSharedPreferences("user_session", MODE_PRIVATE).edit().clear().apply()
-            recreate()
-        }
-        if (username !="") {
-            usernametxt.text = "Welcome $username"
-            signinbtn.visibility = View.GONE
-            signupbtn.visibility = View.GONE
-            Logoutbtn.visibility = View.GONE
-
-        }else {
-            usernametxt.visibility = View.GONE
-            signupbtn.visibility = View.VISIBLE
-            signinbtn.visibility = View.VISIBLE
-            Logoutbtn.visibility = View.GONE
-        }
+//        val prefs = getSharedPreferences("user_session", MODE_PRIVATE)
+//        val username = prefs.getString("username", "")
+//
+//        val usernametxt : TextView = findViewById(R.id.username_txt)
+//        val Logoutbtn : Button = findViewById(R.id.login_btn)
+//        Logoutbtn.setOnClickListener {
+//            getSharedPreferences("user_session", MODE_PRIVATE).edit().clear().apply()
+//            recreate()
+//        }
+//        if (username !="") {
+//            usernametxt.text = "Welcome $username"
+//            signinbtn.visibility = View.GONE
+//            signupbtn.visibility = View.GONE
+//            Logoutbtn.visibility = View.GONE
+//
+//        }else {
+//            usernametxt.visibility = View.GONE
+//            signupbtn.visibility = View.VISIBLE
+//            signinbtn.visibility = View.VISIBLE
+//            Logoutbtn.visibility = View.GONE
+//        }
 
 
 //            find views
@@ -90,6 +90,7 @@ class MainActivity : AppCompatActivity() {
 
 //        use api helper to fetch the products from api
         val helper = ApiHelper(applicationContext)
+        helper.loadProducts(api, recyclerView, progressBar)
 
     }
 }
